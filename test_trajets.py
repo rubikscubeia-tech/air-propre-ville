@@ -1,4 +1,4 @@
-from trajets import exposition, meilleur_trajet
+from trajets import exposition, meilleur_trajet, trajet_equilibre
 
 # Trajet rapide le long d'un grand axe, trajet calme par les petites rues.
 RAPIDE = [(10, 60), (10, 55)]
@@ -28,8 +28,18 @@ def test_entrees_invalides_refusees():
         raise AssertionError("une entrée invalide a été acceptée")
 
 
+def test_trajet_equilibre_respecte_le_temps():
+    # 3 minutes de plus maximum : le trajet calme (+5) est écarté.
+    i, _, _ = trajet_equilibre([RAPIDE, CALME], minutes_max_en_plus=3)
+    assert i == 0
+    # 10 minutes de plus acceptées : le trajet calme gagne.
+    i, expo, _ = trajet_equilibre([RAPIDE, CALME], minutes_max_en_plus=10)
+    assert i == 1 and expo == 474
+
+
 if __name__ == "__main__":
     test_exposition()
     test_choisit_le_moins_exposant()
     test_entrees_invalides_refusees()
-    print("Tous les tests passent (3/3).")
+    test_trajet_equilibre_respecte_le_temps()
+    print("Tous les tests passent (4/4).")

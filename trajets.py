@@ -25,3 +25,19 @@ def meilleur_trajet(trajets):
     scores = [(exposition(t), duree_totale(t), i) for i, t in enumerate(trajets)]
     expo, duree, i = min(scores)
     return i, expo, duree
+
+
+def trajet_equilibre(trajets, minutes_max_en_plus):
+    """Trajet le moins exposant parmi ceux qui n'allongent pas trop.
+
+    Le plus rapide sert de référence ; on n'accepte que les trajets dont
+    la durée dépasse la sienne d'au plus minutes_max_en_plus.
+    """
+    if not trajets:
+        raise ValueError("il faut au moins un trajet")
+    plus_rapide = min(duree_totale(t) for t in trajets)
+    candidats = [(exposition(t), duree_totale(t), i)
+                 for i, t in enumerate(trajets)
+                 if duree_totale(t) <= plus_rapide + minutes_max_en_plus]
+    expo, duree, i = min(candidats)
+    return i, expo, duree
